@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>MILFIT | Osobní trénink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><div><b>MILFIT</b><small>PERSONAL TRAINING</small></div></div>
+    <nav>
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Přehled</button>
+      <button class="nav-link" data-view="calendar"><span>▦</span> Kalendář</button>
+      <button class="nav-link" data-view="library"><span>▣</span> Knihovna cviků</button>
+      <button class="nav-link" data-view="stats"><span>◫</span> Statistiky</button>
+    </nav>
+    <div class="sidebar-note"><span class="dot"></span> DATA ULOŽENA V TOMTO PROHLÍŽEČI</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">OSOBNÍ FYZICKÁ PŘÍPRAVA</div><h1 id="page-title">Přehled</h1></div>
+      <div class="top-actions"><span class="today-label" id="today-label"></span><button class="primary small" id="quick-add">＋ Nový trénink</button></div>
+    </header>
+
+    <section class="view active" id="dashboard">
+      <div class="welcome panel">
+        <div><div class="eyebrow green">TVŮJ PLÁN. TVOJE TEMPO.</div><h2>Každý trénink<br><em>tě posune dál.</em></h2><p>Plánuj tréninky, zapisuj výsledky a sleduj svůj pokrok na jednom místě.</p><button class="primary" data-goto="calendar">Otevřít kalendář <span>→</span></button></div>
+        <div class="welcome-art"><div class="ring"></div><div class="big-m">M</div><div class="art-caption">DISCIPLÍNA / VÝDRŽ / SÍLA</div></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">▦</span><small>NAPLÁNOVANÉ TRÉNINKY</small><strong id="planned-count">0</strong><span class="muted">celkem v kalendáři</span></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><small>DOKONČENÉ TRÉNINKY</small><strong id="done-count">0</strong><span class="muted">splněné dny</span></article>
+        <article class="stat-card"><span class="stat-icon">↗</span><small>AKTUÁLNÍ SÉRIE</small><strong id="streak-count">0 <small>dní</small></strong><span class="muted">po sobě jdoucích dnů</span></article>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">NEJBLIŽŠÍ KROK</div><h2>Další trénink</h2></div><button class="text-btn" data-goto="calendar">Zobrazit kalendář →</button></div>
+      <div id="next-workout" class="next-workout panel empty-state">Zatím nemáš naplánovaný trénink. Otevři kalendář a přidej první den.</div>
+      <div class="section-head"><div><div class="eyebrow">RYCHLÝ PŘÍSTUP</div><h2>Oblíbené cviky</h2></div><button class="text-btn" data-goto="library">Celá knihovna →</button></div>
+      <div id="favorite-exercises" class="exercise-grid compact"></div>
+    </section>
+
+    <section class="view" id="calendar">
+      <div class="section-head"><div><div class="eyebrow">PLÁNOVÁNÍ</div><h2>Tréninkový kalendář</h2><p class="muted">Vyber den a přiřaď mu cviky z knihovny.</p></div><button class="primary" id="add-workout">＋ Přidat trénink</button></div>
+      <div class="calendar-layout">
+        <div class="panel calendar-panel"><div class="calendar-toolbar"><button class="icon-btn" id="prev-month">‹</button><h3 id="month-label"></h3><button class="icon-btn" id="next-month">›</button><button class="text-btn" id="today-btn">Dnes</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="legend"><span><i class="legend-dot planned"></i> Naplánováno</span><span><i class="legend-dot completed"></i> Splněno</span></div></div>
+        <div class="panel day-panel" id="day-panel"><div class="empty-state">Vyber den v kalendáři.</div></div>
+      </div>
+    </section>
+
+    <section class="view" id="library">
+      <div class="section-head"><div><div class="eyebrow">TECHNIKA A CVIKY</div><h2>Knihovna cviků</h2><p class="muted">Vyber cvik a prohlédni si jeho provedení.</p></div><button class="primary" id="custom-exercise">＋ Vlastní cvik</button></div>
+      <div class="library-tools"><input id="exercise-search" type="search" placeholder="Hledat cvik…"><div class="filters" id="filters"><button class="filter active" data-filter="Vše">Vše</button><button class="filter" data-filter="Horní část těla">Horní část těla</button><button class="filter" data-filter="Střed těla">Střed těla</button><button class="filter" data-filter="Nohy">Nohy</button><button class="filter" data-filter="Kondice">Kondice</button></div></div>
+      <div id="exercise-grid" class="exercise-grid"></div>
+    </section>
+
+    <section class="view" id="stats">
+      <div class="section-head"><div><div class="eyebrow">TVŮJ POKROK</div><h2>Statistiky</h2><p class="muted">Výsledky, které sis uložil do MILFIT.</p></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><small>NAPLÁNOVÁNO</small><strong id="stats-planned">0</strong></article>
+        <article class="stat-card"><small>SPLNĚNO</small><strong id="stats-done">0</strong></article>
+        <article class="stat-card"><small>CVIKŮ V KNIHOVNĚ</small><strong id="stats-exercises">0</strong></article>
+      </div>
+      <div class="panel progress-panel"><h3>Historie tréninků</h3><div id="history-list" class="history-list"></div></div>
+      <div class="panel data-panel"><div><h3>Tvoje data</h3><p class="muted">Data zůstávají v tomto prohlížeči. Doporučujeme si občas stáhnout zálohu.</p></div><div class="data-actions"><button class="secondary" id="export-data">↓ Exportovat zálohu</button><label class="secondary file-label">↑ Importovat zálohu<input type="file" id="import-data" accept="application/json"></label></div></div>
+    </section>
+    <footer>MILFIT <span>•</span> Osobní tréninkový deník <span>•</span> Verze 1.0</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="close-btn" id="close-modal">×</button><div id="modal-content"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
